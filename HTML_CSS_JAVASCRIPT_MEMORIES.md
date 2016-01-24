@@ -1,5 +1,7 @@
 # 响应式左右居中图片
-定义为：图片在一个div中按比例缩放，不超过容器范围，并且左右居中显示。
+定义为：图片在一个div中按比例缩放，不超过容器范围，并且左右居中显示。  
+考虑多种情况：很长的，很扁的，很大的，很小的。  
+曾看了一篇文章 https://codemyviews.com/blog/how-to-center-anything-with-css ，这里面说了
 ```
 <div id="container" style="position:relative;width:40%;padding-bottom:20%;">
   <div id="outer" style="position:absolute;height:100%;width:100%;">
