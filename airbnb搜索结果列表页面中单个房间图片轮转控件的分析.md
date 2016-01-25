@@ -137,3 +137,180 @@ img {
 ```
 其中 ``` .responsive-imgwh,.responsive-imgw,.responsive-imgwh,.responsive-inner ``` 内容可以固定不变，id为image和inner的控件用来确定了内部img的显示方式，外面的outer确定了控件的大小。
 outer确定大小的方式有很多种，大部分是根据外面控件来确定宽高，用padding-bottom:67%;可以将此控件固定为4:3的比例显示图片。
+
+
+#Html例子：
+```
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- saved from url=(0045)http://blog.bingo929.com/vertical-center.html -->
+<html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=GBK">
+
+<title>CSS响应式图片测试</title>
+<style type="text/css">
+* {
+  box-sizing:border-box;
+}
+.img1 {
+  background: #eee url(http://lorempixum.com/100/100/nature/4) no-repeat;
+}
+.img2 {
+  height: 300px;
+  width: 300px;
+  margin: 150px auto;
+  background: #eee url(http://www.newynewz.com/uploads/150610/3-15061019404H56.jpg) no-repeat;
+}
+.img3 {
+  height: 300px;
+  width: 300px;
+  margin: 150px auto;
+  background: #eee url(http://pic3.zhongsou.com/image/380f1c36f4a226fadf0.jpg) no-repeat;
+}
+.img4 {
+  height: 300px;
+  width: 300px;
+  margin: 150px auto;
+  background: #eee url(http://img1.pop-fashion.com/fashion/graphic/20120411/middle/B-149416.jpg) no-repeat;
+}
+.title {
+  background-color:rgba(0,0,0,0.1);
+  margin:0 auto;
+  padding:0 auto;
+}
+.center1 {
+  top: 50%;
+  left: 50%;
+  background-color: #000;
+  width:50%;
+  height: 50%;
+-webkit-transform: translateX(-50%) translateY(-50%);
+-moz-transform: translateX(-50%) translateY(-50%);
+-ms-transform: translateX(-50%) translateY(-50%);
+transform: translateX(-50%) translateY(-50%);
+}
+
+.responsive-imgh {
+	heigth:100%;
+	width:auto;
+}
+.responsive-imgw {
+	width:100%;
+	heigth:auto;
+}
+.responsive-imgwh {
+	max-width:100%;
+	max-height:100%;
+}
+.responsive-inner {
+	position:absolute;
+	height:100%;
+	width:100%;
+	text-align:center;
+}
+.responsive-outer {
+	position:relative;
+	padding-bottom:67%;
+	width:100%;
+}
+</style>
+</head>
+
+<body style="width:100%;">
+<div style="display:none">
+<h1 style="font-family:微软雅黑;color:#313131">CSS响应式左右居中图片</h1>
+<p>width > height型图片,  height > width型图片</p>
+</div>
+
+<div style="float:left;width:25%;">
+<div id="container" style="position:relative;padding-bottom:80%;float:left;background-color:#999;">
+  <p class="title">padding-bottom:20%; ---- height:100%; </p>
+  <div id="outer" style="position:absolute;height:100%;width:100%;background-color:#990;">
+    <div id="inner" style="height:100%;text-align:center;background-color:#900;">       
+	  <img src="http://www.newynewz.com/uploads/150610/3-15061019404H56.jpg" style="max-width:100%;max-height:100%;" alt="Responsive image" />
+    </div>
+  </div>
+</div>
+</div>
+
+<div style="float:left;width:30%;">
+<div id="container" style="position:relative;padding-bottom:80%;background-color:#899;">
+  <p class="title">padding-bottom:20%; ---- height:100%; </p>
+  <div id="outer" style="position:absolute;height:100%;width:100%;background-color:#890;">
+    <div id="inner" style="height:100%;text-align:center;background-color:#800;">       
+	  <img class="center" src="http://pic3.zhongsou.com/image/380f1c36f4a226fadf0.jpg" style="max-width:100%;max-height:100%;" alt="Responsive image" />
+    </div>
+  </div>
+</div>
+</div>
+
+<div style="float:left;width:30%;">
+<div id="container" style="position:relative;height:100%;background-color:#799;">
+  <div id="outer" style="position:relative;padding-bottom:67%;width:100%;background-color:#790;">
+    <div id="inner" style="position:absolute;height:100%;width:100%;text-align:center;background-color:#700;">       
+	  <img src="http://pic3.zhongsou.com/image/380f1c36f4a226fadf0.jpg" style="max-width:100%;max-height:100%;" alt="Responsive image" />
+    </div>
+  </div>
+  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+</div>
+</div>
+
+<p style="clear:both;background-color:rgba(0,0,0,0.1);margin:0 auto;padding:0 auto;">---------------------------------------</p>
+<div style="float:left;width:30%;">
+  <div id="outer" class="responsive-outer" style="background-color:#790;">
+    <div id="inner" class="responsive-inner" style="background-color:#700;">       
+	  <img src="http://pic3.zhongsou.com/image/380f1c36f4a226fadf0.jpg" class="responsive-imgwh" alt="Responsive image" />
+    </div>
+  </div>
+  <div>
+	  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+	  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+	  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+	  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+	  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+	  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+	  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+	  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+	  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+  </div>
+</div>
+<div style="float:left;width:30%;">
+  <div id="outer" class="responsive-outer" style="background-color:#790;">
+    <div id="inner" class="responsive-inner" style="background-color:#700;">       
+	  <img src="http://www.newynewz.com/uploads/150610/3-15061019404H56.jpg" class="responsive-imgwh" alt="Responsive image" />
+    </div>
+  </div>
+  <div>
+	  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+	  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+	  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+	  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+	  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+	  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+	  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+	  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+	  <div style="position:relative;display:block;"><p class="title">height:400px; ---- height:100%; </p></div>
+  </div>
+</div>
+
+<div style="float:left;width:30%;">
+<div id="container" style="position:relative;width:400px;height:400px;background-color:#699;">
+  <p class="title">height:400px; ---- margin-top:10%; </p>
+  <div id="outer" style="position:absolute;margin-top:10%;width:100%;background-color:#690;">
+    <div id="inner" style="height:100%;text-align:center;background-color:#600;">
+	  <div class="center">
+	    <img src="http://img1.pop-fashion.com/fashion/graphic/20120411/middle/B-149416.jpg" style="max-width:100%;max-height:100%;" alt="Responsive image" />
+	  </div>
+    </div>
+  </div>
+</div>
+</div>
+
+</body></html>
+```
